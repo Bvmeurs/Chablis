@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chablis 2026</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chablis 2026">
+<meta name="theme-color" content="#E9E6DE">
+<style>
+:root{
+  --chalk:#E9E6DE; --paper:#F7F5F0; --ink:#1E211C; --muted:#6C6F66;
+  --flint:#2E4049; --gold:#A8822F; --line:#D6D1C5; --shell:#CFC7B4;
+  --serif:'Hoefler Text','Iowan Old Style',Palatino,'Palatino Linotype',Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--chalk);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  padding-bottom:calc(80px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--flint);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--chalk);
+  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.top h1{font-family:var(--serif);font-weight:400;font-size:25px;margin:1px 0 0}
+
+main{padding:16px 18px 28px;max-width:640px;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on,.sheet{animation:none!important}}
+
+.lede{font-family:var(--serif);font-size:16.5px;line-height:1.45;margin:0 0 18px;color:#31352E}
+h2.sec{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--flint);font-weight:700;
+  margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--flint)}
+h2.sec:first-child{margin-top:2px}
+h3.sub{font-family:var(--serif);font-weight:400;font-size:19px;margin:22px 0 6px}
+
+.days{display:flex;gap:6px;margin:0 0 16px}
+.day{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:7px 2px 8px;
+  text-align:center;font-family:inherit;color:var(--muted);cursor:pointer;font-size:11px;line-height:1.15}
+.day b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.day.on{background:var(--flint);border-color:var(--flint);color:#C9D2D6}
+.day.on b{color:#fff}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:9px}
+.card.star{border-left:3px solid var(--gold)}
+.rowtop{display:flex;gap:11px;align-items:baseline}
+.time{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:var(--flint);
+  min-width:44px;flex-shrink:0}
+.time.wide{min-width:auto}
+.tt{font-family:var(--serif);font-size:17.5px;line-height:1.25;margin:0}
+.meta{font-size:11.5px;color:var(--muted);margin:3px 0 0}
+.body{font-size:13.5px;color:#3A3E37;margin:7px 0 0}
+.indent{margin-left:55px}
+
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-block;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.03em;
+  padding:6px 11px;border-radius:99px;border:1px solid var(--flint);color:var(--flint)}
+.chip.fill{background:var(--flint);color:#fff}
+
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:9px 0 9px 16px;border-bottom:1px solid var(--line);font-size:14px;position:relative}
+ul.plain li:last-child{border-bottom:0}
+ul.plain li:before{content:'';position:absolute;left:0;top:15px;width:6px;height:6px;
+  border-radius:60% 10% 60% 10%;background:var(--shell)}
+ul.plain li b{font-family:var(--serif);font-weight:400;font-size:15.5px}
+ul.plain li .w{color:var(--muted);font-size:12px}
+
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 30px;border-bottom:1px solid var(--line);font-size:14px}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li:before{content:counter(s);position:absolute;left:0;top:9px;width:19px;height:19px;border-radius:50%;
+  background:var(--flint);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps li b{font-family:var(--serif);font-weight:400;font-size:15.5px}
+ol.steps li span{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+
+.note{background:#E2DED4;border-radius:10px;padding:11px 13px;font-size:13px;color:#3A3E37;margin:12px 0}
+.note b{font-family:var(--serif);font-weight:400}
+
+.hill svg{display:block;width:100%;height:auto;margin:6px 0 4px}
+.cru{border-bottom:1px solid var(--line)}
+.cru:last-child{border-bottom:0}
+.cru button{width:100%;background:none;border:0;text-align:left;font-family:inherit;color:inherit;
+  padding:11px 0;display:flex;align-items:center;gap:10px;cursor:pointer}
+.cru .n{font-size:10.5px;font-weight:700;color:#fff;background:var(--gold);width:19px;height:19px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cru .nm{font-family:var(--serif);font-size:17px;flex:1}
+.cru .ha{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cru .d{display:none;font-size:13.5px;color:#3A3E37;padding:0 0 11px 29px}
+.cru.open .d{display:block}
+.cru.open .nm{color:var(--flint);font-weight:600}
+
+table.adr{width:100%;border-collapse:collapse;font-size:12.5px}
+table.adr td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.adr td:first-child{font-family:var(--serif);font-size:14px;padding-right:10px}
+table.adr td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.adr a{color:var(--flint);text-decoration:none;font-weight:600}
+.foot{font-size:11px;color:var(--muted);text-align:center;margin:26px 0 4px}
+
+/* ---------- menubalk ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--flint);
+  padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 14px rgba(30,33,32,.18)}
+.bar button{width:100%;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:12px;padding:17px 20px 18px;text-align:left}
+.bar .lbl{flex:1}
+.bar .v{display:block;font-family:var(--serif);font-size:22px;line-height:1.2}
+.bar .cv{width:15px;height:15px;flex-shrink:0;transition:transform .2s}
+.bar.open .cv{transform:rotate(180deg)}
+
+.scrim{position:fixed;inset:0;z-index:38;background:rgba(30,33,32,.42);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:39;background:var(--chalk);
+  border-radius:18px 18px 0 0;padding:10px 12px calc(88px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.22,.7,.3,1);
+  max-height:82vh;overflow:auto;box-shadow:0 -8px 30px rgba(30,33,32,.2)}
+.sheet.on{transform:none}
+.grip{width:38px;height:4px;border-radius:99px;background:var(--line);margin:4px auto 10px}
+.sheet button{width:100%;background:none;border:0;font-family:inherit;color:inherit;text-align:left;
+  cursor:pointer;padding:13px 14px;border-radius:12px;display:block;border-bottom:1px solid var(--line)}
+.sheet button:last-child{border-bottom:0}
+.sheet .nm2{display:block;font-family:var(--serif);font-size:20px;line-height:1.2}
+.sheet .ds{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sheet button.on{background:var(--paper)}
+.sheet button.on .nm2{color:var(--flint);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">Bourgogne · Yonne</div>
+  <h1 id="ttl">Programma</h1>
+</header>
+
+<main>
+  <section class="view on" id="v-prog"></section>
+
+  <section class="view" id="v-eten">
+    <div id="etenList"></div>
+    <div class="note"><b>Let op.</b> Au Fil du Zinc is dinsdag en woensdag gesloten, Les Trois Bourgeons maandag en zondag, Chablis Wine Not maandag en dinsdag. Op onze dagen zijn ze alle drie open.</div>
+  </section>
+
+  <section class="view" id="v-dom">
+    <p class="lede">Zes domeinen op ons programma, en daarnaast de namen die je in Chablis hoort en op wijnkaarten tegenkomt.</p>
+    <div id="domList"></div>
+    <h2 class="sec">De referentie</h2>
+    <p class="body" style="margin-top:-2px">Alleen op allocatie, geen bezoek mogelijk. De namen om te herkennen.</p>
+    <ul class="plain">
+      <li><b>François Raveneau</b> <span class="w">· Chablis</span><br><span class="w">De maatstaf. Klassiek, gesloten jong, decennia houdbaar.</span></li>
+      <li><b>Vincent Dauvissat</b> <span class="w">· Chablis</span><br><span class="w">Gelijke status. Oud hout, minieme productie.</span></li>
+    </ul>
+    <h2 class="sec">Topdomeinen</h2>
+    <ul class="plain">
+      <li><b>Louis Michel &amp; Fils</b> <span class="w">· Chablis</span><br><span class="w">Uitsluitend staal, nooit hout. De zuiverste lezing van terroir.</span></li>
+      <li><b>Jean-Paul &amp; Benoît Droin</b> <span class="w">· Chablis</span><br><span class="w">Afgemeten hout, meerdere grands crus.</span></li>
+      <li><b>Christian Moreau</b> <span class="w">· Chablis</span><br><span class="w">Les Clos, inclusief het perceel Clos des Hospices.</span></li>
+      <li><b>Billaud-Simon</b> <span class="w">· Chablis</span><br><span class="w">Precies en mineraal. Sinds 2014 van Faiveley.</span></li>
+      <li><b>Samuel Billaud</b> <span class="w">· Chablis</span><br><span class="w">Eigen domein na de splitsing van de familie.</span></li>
+      <li><b>Moreau-Naudet</b> <span class="w">· Chablis</span><br><span class="w">Spanning en textuur, kleine oogsten.</span></li>
+      <li><b>Pattes Loup — Thomas Pico</b> <span class="w">· Courgis</span><br><span class="w">Biodynamisch, texturaal, met een schare volgelingen.</span></li>
+      <li><b>Gilbert Picq</b> <span class="w">· Chichée</span><br><span class="w">Zonder hout, puur, opvallend goede prijs.</span></li>
+      <li><b>Château de Béru</b> <span class="w">· Béru</span><br><span class="w">Biodynamisch; de ommuurde monopole Clos Béru.</span></li>
+      <li><b>Alice &amp; Olivier De Moor</b> <span class="w">· Courgis</span><br><span class="w">Weinig ingrijpen, eigenzinnig.</span></li>
+      <li><b>Eleni &amp; Edouard Vocoret</b> <span class="w">· Chablis</span><br><span class="w">De opkomende naam van de streek.</span></li>
+    </ul>
+    <h2 class="sec">Ook de moeite, en ontvangen bezoek</h2>
+    <ul class="plain">
+      <li><b>La Chablisienne</b> <span class="w">· Chablis</span><br><span class="w">Coöperatie met Château Grenouilles; brede proefwinkel.</span></li>
+      <li><b>Domaine Servin</b> <span class="w">· Chablis</span><br><span class="w">Vier grands crus, klassieke stijl.</span></li>
+      <li><b>Domaine des Malandes</b> <span class="w">· Chablis</span><br><span class="w">Constant over de hele reeks.</span></li>
+      <li><b>Bernard Defaix</b> <span class="w">· Milly</span><br><span class="w">Specialist van Côte de Léchet.</span></li>
+      <li><b>Roland Lavantureux</b> <span class="w">· Lignorelles</span><br><span class="w">Achtste generatie, twee broers. Warm onthaal.</span></li>
+      <li><b>Famille Savary</b> <span class="w">· Maligny</span><br><span class="w">Gastvrij en uitstekende prijs-kwaliteit.</span></li>
+    </ul>
+    <h2 class="sec">Grand Auxerrois</h2>
+    <ul class="plain">
+      <li><b>Goisot</b> <span class="w">· Saint-Bris</span><br><span class="w">Biodynamisch. Sauvignon de Saint-Bris en Côtes d'Auxerre.</span></li>
+      <li><b>Colinot</b> <span class="w">· Irancy</span><br><span class="w">Pinot noir, en de zeldzame druif césar.</span></li>
+      <li><b>Thierry Richoux</b> <span class="w">· Irancy</span><br><span class="w">De andere referentie van het dorp.</span></li>
+    </ul>
+    <div class="note"><b>Naslag.</b> Rosemary George MW, <i>The Wines of Chablis and the Grand Auxerrois</i> — het enige boek dat helemaal aan de streek gewijd is, met profielen per domein. Daarnaast Jasper Morris MW, <i>Inside Burgundy</i>.</div>
+  </section>
+
+  <section class="view" id="v-aux">
+    <p class="lede">Zaterdagochtend. Lus van ongeveer 3 km: eerst de rivier, dan klimmen naar de abdij, en bergaf terug naar de lunch.</p>
+    <div class="note"><b>Parkeren.</b> Parking de la République, Quai de la République. 180 plaatsen, 24 u open, in de schaduw. Betaald — kaart meenemen, de automaten zijn kieskeurig. Vier minuten lopen naar het restaurant.</div>
+    <div id="auxPark"></div>
+    <h2 class="sec">De route</h2>
+    <ol class="steps">
+      <li><b>Quai de la République</b><span>Parkeren. Naar beneden en zuidwaarts naar de brug.</span></li>
+      <li><b>Pont Paul-Bert — linkeroever</b><span>Oversteken, 100 m langs de overkant, dan omkijken: de drie torens boven de Yonne.</span></li>
+      <li><b>Place Saint-Nicolas</b><span>Noordwaarts langs de kades. Oude schippersbuurt, terrassen.</span></li>
+      <li><b>Abbaye Saint-Germain</b><span>2bis pl. Saint-Germain · 10:00–13:00. Karolingische crypten alleen met gids, ±1 uur.</span></li>
+      <li><b>Cathédrale Saint-Étienne</b><span>Vanaf 09:00, gratis. Dertiende-eeuws glas, romaanse crypte.</span></li>
+      <li><b>Tour de l'Horloge</b><span>Wijzerplaten uit 1700: zon en maan. Place Charles Surugue 50 m verder.</span></li>
+      <li><b>L'Aspérule</b><span>34 rue du Pont. Bergaf vanaf de klokkentoren.</span></li>
+    </ol>
+    </section>
+
+  <section class="view" id="v-cha">
+    <p class="lede">Vrijdagochtend. Nog geen tweeduizend inwoners, en toch een van de bekendste witte wijnen ter wereld. Alles te belopen.</p>
+    <h2 class="sec">Te zien</h2>
+    <ul class="plain">
+      <li><b>Collégiale Saint-Martin</b><br><span class="w">Twaalfde-eeuwse kerk, gesticht door monniken uit Tours die vluchtten voor de Noormannen.</span></li>
+      <li><b>Le Petit Pontigny</b><br><span class="w">De oude cisterciënzerkelder van de abdij van Pontigny, waar het wijnbouwen hier begon.</span></li>
+      <li><b>Porte Noël</b><br><span class="w">Restant van de stadsomwalling.</span></li>
+      <li><b>De Serein</b><br><span class="w">De rivier die de linker- en rechteroever scheidt — en daarmee de wijnstijlen.</span></li>
+    </ul>
+    <h2 class="sec">Startpunt wandeling</h2>
+    <p class="body" style="margin-top:-2px">Bij het office de tourisme beginnen de bewegwijzerde lussen over de Grand Cru-heuvel: ongeveer een uur, of een uur en twintig, met informatiepanelen onderweg.</p>
+    <div id="chaOt"></div>
+    <h2 class="sec">In het dorp</h2>
+    <div id="chaDom"></div>
+  </section>
+
+  <section class="view" id="v-wandel">
+    <p class="lede">Vier korte stukken. Geen daglange tochten — genoeg om de helling onder je voeten te voelen.</p>
+    <h3 class="sub">Grand Cru-heuvel · Chablis</h3>
+    <p class="body">Bewegwijzerde lussen van ongeveer een uur en van een uur en twintig, met informatiepanelen, startend bij het office de tourisme. Alle zeven grands crus liggen naast elkaar op deze ene zuidwest gerichte helling. Wie liever niet klimt: rijd in vijf minuten naar de <i>aire des Clos</i> — parkeerplaats met oriëntatietafel en het panorama over Les Clos, Valmur en Grenouilles.</p>
+    <div id="wOt"></div>
+    <h3 class="sub">Beauroy · boven Beine</h3>
+    <p class="body">Het pad achter het dorp de wijngaarden in, de helling van premier cru Beauroy op. Twintig tot dertig minuten heen en terug, met het dorp en zijn vijver onder je. Mooi te combineren met de proeverij bij Alain Geoffroy.</p>
+    <div id="wBeine"></div>
+    <h3 class="sub">Sainte-Claire · Préhy</h3>
+    <p class="body">Vijf minuten vanaf de kelder van Brocard staat de twaalfde-eeuwse kerk Sainte-Claire alleen in de wijngaarden. Het mooiste uitzicht over de Chablisien, en laat op de middag het beste licht.</p>
+    <div id="wPrehy"></div>
+    <h3 class="sub">Langs de Serein · Chablis</h3>
+    <p class="body">Vlak en kort, zo vanaf het centrum. De Serein loopt dwars door het dorp — langs de oevers en de oude molens, met de Grand Cru-heuvel aan de overkant. Een kwartier tot half uur, en het loopt vanzelf uit bij Au Fil du Zinc, dat over een zijarm van de rivier is gebouwd.</p>
+  </section>
+
+  <section class="view" id="v-wijn">
+    <p class="lede">Eén druif, chardonnay. Eén rivier, de Serein. En een bodem van kalk en mergel waar de fossiele oesterschelpjes uit steken.</p>
+    <h2 class="sec">De vier niveaus</h2>
+    <ul class="plain">
+      <li><b>Petit Chablis</b><br><span class="w">De hoger gelegen plateaus, op harder portlandien-kalksteen. Jong, levendig, direct te drinken.</span></li>
+      <li><b>Chablis</b><br><span class="w">Het hart van de productie, verreweg het grootste deel van de oogst.</span></li>
+      <li><b>Chablis Premier Cru</b><br><span class="w">Veertig climats op de betere hellingen aan weerszijden van de rivier.</span></li>
+      <li><b>Chablis Grand Cru</b><br><span class="w">Zeven climats naast elkaar op één helling, samen ongeveer honderd hectare.</span></li>
+    </ul>
+    <h2 class="sec">De zeven grands crus</h2>
+    <p class="body" style="margin-top:-2px">Van noordwest naar zuidoost, zoals ze naast elkaar op de helling liggen. Tik voor de omschrijving.</p>
+    <div class="hill">
+      <svg viewBox="0 0 700 120" aria-hidden="true">
+        <path d="M0,120 L0,86 C70,74 110,58 175,50 C250,41 300,52 355,44 C420,35 470,20 545,26 C610,31 655,44 700,52 L700,120 Z" fill="#DFDACD"/>
+        <path d="M0,86 C70,74 110,58 175,50 C250,41 300,52 355,44 C420,35 470,20 545,26 C610,31 655,44 700,52" fill="none" stroke="#2E4049" stroke-width="1.6"/>
+        <g fill="#A8822F"><circle cx="55" cy="79" r="7"/><circle cx="160" cy="52" r="7"/><circle cx="270" cy="46" r="7"/><circle cx="370" cy="43" r="7"/><circle cx="470" cy="30" r="7"/><circle cx="565" cy="27" r="7"/><circle cx="665" cy="47" r="7"/></g>
+        <g fill="#fff" font-family="-apple-system,system-ui,sans-serif" font-size="9" font-weight="700" text-anchor="middle">
+          <text x="55" y="82">1</text><text x="160" y="55">2</text><text x="270" y="49">3</text><text x="370" y="46">4</text><text x="470" y="33">5</text><text x="565" y="30">6</text><text x="665" y="50">7</text></g>
+      </svg>
+    </div>
+    <div id="crus"></div>
+    <h2 class="sec">Premiers crus om te kennen</h2>
+    <p class="body" style="margin-top:-2px"><b>Rechteroever</b> — dezelfde helling als de grands crus, meer body en bewaarpotentieel. Montée de Tonnerre (de beste, raakt soms grand cru-niveau), Fourchaume met Vaulorent en L'Homme Mort, Mont de Milieu, Vaucoupin, Les Fourneaux.</p>
+    <p class="body"><b>Linkeroever</b> — koeler en strakker, vaak eerder toegankelijk. Vaillons, Montmains met Butteaux en Forêts, Côte de Léchet, Beauroy, Vau de Vey, Vosgros.</p>
+    <h2 class="sec">De bodem</h2>
+    <p class="body" style="margin-top:-2px"><b>Kimmeridgien</b> — mergel en kalk uit de Jura, doorspekt met fossiele oesterschelpjes, <i>Exogyra virgula</i>. De bodem van de grands crus, de premiers crus en Chablis zelf, en de bron van die zilte, vuursteenachtige toon.</p>
+    <p class="body"><b>Portlandien</b> — jonger en harder kalksteen op de plateaus erboven. Daar komt Petit Chablis vandaan.</p>
+    <div class="note"><b>Proefvolgorde.</b> Petit Chablis → Chablis → premier cru linkeroever → premier cru rechteroever → grand cru. Hout speelt hier een bescheiden rol; het meeste rijpt op staal, zodat het terroir vooropstaat.</div>
+    <div class="note"><b>La Moutonne.</b> Monopole van 2,35 hectare, volledig in handen van Long-Depaquit. Ligt voor 95% in Vaudésir en voor de rest in Preuses — geen eigen grand cru, maar wel als zodanig erkend.</div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu"><div class="grip"></div><div id="sheetList"></div></div>
+<div class="bar" id="bar">
+  <button type="button" id="menuBtn" aria-expanded="false" aria-controls="sheet">
+    <span class="lbl"><span class="v" id="barLbl">Programma</span></span>
+    <svg class="cv" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<script>
+/* ---------------- plaatsen ---------------- */
+var P = {
+  resle:   {n:'Château de la Resle', a:'La Resle, 89230 Montigny-la-Resle', id:'ChIJCRyUYdVa7kcRUXyH_9gKEgE', tel:'+33686112922', web:'https://chateaudelaresle.com/en/'},
+  bourg:   {n:'Les Trois Bourgeons', a:'10 Rue Auxerroise, 89800 Chablis', id:'ChIJ__9jz8tp7kcRnKhyJcEWOhY', tel:'+33386466323', web:'https://guide.michelin.com/en/bourgogne-franche-comte/chablis/restaurant/les-trois-bourgeons'},
+  winenot: {n:'Chablis Wine Not', a:'Rue des Moulins, 89800 Chablis', id:'ChIJO6qPffNp7kcR9UlhaaIg4wo', tel:'+33672141939', web:'https://guide.michelin.com/ca/en/bourgogne-franche-comte/chablis/restaurant/chablis-wine-not'},
+  zinc:    {n:'Au Fil du Zinc', a:'18 Rue des Moulins, 89800 Chablis', id:'ChIJy0lzT8pp7kcRufCQ0m95qt8', tel:'+33386339639', web:'https://www.aufilduzinc.fr/'},
+  asper:   {n:"L'Aspérule", a:'34 Rue du Pont, 89000 Auxerre', id:'ChIJ5bEBVTZP7kcRofAHnKOzuqQ', tel:'+33386332432', web:'https://restaurant-asperule.fr/'},
+  ldp:     {n:'Domaine Long-Depaquit', a:'45 Rue Auxerroise, 89800 Chablis', id:'ChIJLQRhPMxp7kcRABb6zW3rflA', tel:'+33386421113', web:'https://www.albert-bichot.com/en/domaine-long-depaquit_22.html'},
+  fevre:   {n:'Domaine William Fèvre', a:'10 Rue Jules Rathier, 89800 Chablis', id:'ChIJF3bAvMlp7kcR04Va6eliYcE', tel:'+33386181437', web:'https://www.williamfevre.fr/'},
+  laroche: {n:"Domaine Laroche — L'Obédiencerie", a:'22 Rue Louis Bro, 89800 Chablis', id:'ChIJ3VpXS8pp7kcR0T3b0jwj5ls', tel:'+33386428900', web:'https://www.larochewines.com/en/you-are-welcome-visit-us'},
+  geoff:   {n:'Domaine Alain Geoffroy', a:"4 Rue de l'Équerre, 89800 Beine", id:'ChIJH8SO86RD7kcRwxERi6kafj4', tel:'+33386424376', web:'https://www.chablis-geoffroy.com/en/book-your-visit/'},
+  daven:   {n:'Domaine Clotilde Davenne', a:'3 Rue de Chantemerle, 89800 Préhy', id:'ChIJZTGvmMRB7kcR0qZoId3rDJU', tel:'+33386414605', web:'https://clotildedavenne.fr/pages/visites-degustation'},
+  brocard: {n:'Domaine Jean-Marc Brocard', a:'Route de Chablis, 89800 Préhy', id:'ChIJM4RBTuZB7kcRL_zeEXJl33Q', tel:'+33386414900', web:'https://brocard.fr/en/tours-tastings/'},
+  pontigny:{n:'Abbaye de Pontigny', a:"1 Avenue de l'Abbaye, 89230 Pontigny", id:'ChIJB0FfxHpc7kcRGybfzfuh8Yc', tel:'+33386350356'},
+  otcha:   {n:'Office de Tourisme de Chablis', a:'1 Rue du Maréchal de Lattre de Tassigny, 89800 Chablis', id:'ChIJ191qJcpp7kcRBBlCtWtYmrE', tel:'+33386428080', web:'https://www.chablis-tonnerrois.fr/'},
+  parkaux: {n:'Parking de la République', a:'Quai de la République, 89000 Auxerre', id:'ChIJWfCG3zdP7kcR4RYy5FtqpKw'}
+};
+function mapUrl(p){
+  return 'https://www.google.com/maps/search/?api=1&query=' +
+         encodeURIComponent(p.n + ', ' + p.a) +
+         (p.id ? '&query_place_id=' + p.id : '');
+}
+function acts(k){
+  var p = P[k]; if(!p) return '';
+  var h = '<div class="acts"><a class="chip fill" target="_blank" rel="noopener" href="'+mapUrl(p)+'">Route</a>';
+  if(p.tel) h += '<a class="chip" href="tel:'+p.tel+'">Bellen</a>';
+  if(p.web) h += '<a class="chip" target="_blank" rel="noopener" href="'+p.web+'">Website</a>';
+  return h + '</div>';
+}
+
+/* ---------------- programma ---------------- */
+var DAYS = [
+  {k:'do', dow:'do', num:'20', mon:'aug', sub:'Aankomst en installeren', items:[
+    {t:'16:00', ti:'Aankomst Château de la Resle', m:'Montigny-la-Resle', p:'resle',
+     b:'Zeventiende-eeuws landhuis, sinds 2005 van Johan Bouman en Pieter Franssens, die het vulden met hun eigen collectie hedendaagse kunst en design. Lid van Design Hotels; twee hectare tuin, verwarmd buitenbad en spa.'},
+    {t:'19:30', ti:'Diner — Les Trois Bourgeons', m:'10 Rue Auxerroise, Chablis · 20 min rijden', p:'bourg',
+     b:'Ondergebracht in een oude kelder van Domaine Laroche. Een Japans trio, met chef Takeshi Otomura in de open keuken, brengt het Bourgondische repertoire met Japanse precisie: oeufs en meurette, escargots, boeuf bourguignon.'}
+  ]},
+  {k:'vr', dow:'vr', num:'21', mon:'aug', sub:'Chablis: het dorp, de heuvel en de historische kelders', items:[
+    {t:'Ochtend', w:1, ti:'Bezoek Chablis', m:'Zie het onderdeel Chablis',
+     b:'Een dorp van nog geen tweeduizend inwoners dat zijn naam gaf aan een van de bekendste witte wijnen ter wereld. Compact centrum langs de Serein, goed te belopen.'},
+    {t:'', w:1, ti:'Wandeling Grand Cru-heuvel', m:'Start office de tourisme · ±1 uur', p:'otcha',
+     b:'Alle zeven grands crus liggen naast elkaar op één zuidwest gerichte helling op de rechteroever. Bewegwijzerde lussen met informatiepanelen.'},
+    {t:'12:30', ti:'Lunch — Chablis Wine Not', m:'Rue des Moulins, Chablis · Bib Gourmand', p:'winenot',
+     b:'Informeel adres in het centrum, met een verbluffende wijnkaart tegen vriendenprijzen. Uitgelezen moment om een paar crus per glas naast elkaar te proeven.'},
+    {t:'Middag', w:1, ti:'Proeverij — Long-Depaquit', m:'45 Rue Auxerroise, Chablis', p:'ldp',
+     b:'Achttiende-eeuws château met park midden in Chablis, onderdeel van Albert Bichot. Enig eigenaar van La Moutonne: een monopole van 2,35 hectare die voor 95% in Vaudésir ligt en voor de rest in Preuses.'},
+    {t:'', w:1, ti:'Proeverij — William Fèvre', m:'10 Rue Jules Rathier, Chablis', p:'fevre',
+     b:'Begonnen in 1959 met zeven hectare, vandaag met ruim vijftien hectare grand cru de grootste grand cru-eigenaar van Chablis. Beide huizen liggen in het centrum, een paar minuten lopen van elkaar — allebei doen kan, maar dan is het kort dag voor Laroche om 15:00.'},
+    {t:'15:00', ti:"Domaine Laroche — L'Obédiencerie", m:'22 Rue Louis Bro, Chablis · rondleiding', p:'laroche',
+     b:'Voormalig klooster waarvan de fundamenten teruggaan tot de negende eeuw, toen de kanunniken van Saint-Martin de Tours hier de eerste Chablis maakten. Kelders uit de negende en twaalfde eeuw en een dertiende-eeuwse houten boompers — beschermd monument, en nog altijd in gebruik.'},
+    {t:'16:30', ti:'Retour hotel', m:'Eventueel via Beine', p:'geoff',
+     b:'Mogelijke tussenstop bij Domaine Alain Geoffroy: in de oude kelders zit het Musée de la Vigne et du Tire-Bouchon, met ruim 8.000 voorwerpen, waaronder een indrukwekkende reeks kurkentrekkers. Vooraf eventueel het pad achter het dorp de wijngaarden in, de helling van Beauroy op.'},
+    {t:'19:45', ti:'Diner — Au Fil du Zinc', m:'18 Rue des Moulins, Chablis', p:'zinc',
+     b:'Gevestigd in een twaalfde-eeuwse watermolen: de eetzaal ligt letterlijk over een zijarm van de Serein, met de lange zinken toog waaraan het huis zijn naam dankt. Chef Mathieu Sagardoytho kookte eerder bij Éric Briffard en Éric Fréchon; honderden referenties op de kaart, zwaartepunt in Chablis.'}
+  ]},
+  {k:'za', dow:'za', num:'22', mon:'aug', sub:'Auxerre, het plateau van Préhy, Pontigny op de terugweg', items:[
+    {t:'Ochtend', w:1, ti:'Bezoek Auxerre', m:'Stadswandeling ±3 km · zie het onderdeel Auxerre', p:'parkaux',
+     b:'De kathedraal Saint-Étienne, de abdij Saint-Germain met haar karolingische crypten en de Tour de l\u2019Horloge. Het bekendste zicht op de drie torens heb je vanaf de linkeroever van de Yonne, net over de brug.'},
+    {t:'12:00', ti:"Lunch — L'Aspérule", m:'34 Rue du Pont, Auxerre', p:'asper',
+     b:'Sobere, moderne eetzaal in een oud stadshuis. Frans-Japanse keuken van chef Hidechika Kurita; het huis werd op de kaart gezet door Keigo Kimura, die hier in 2015 een Michelinster kreeg.'},
+    {t:'13:45', w:1, ti:'Vertrek naar Préhy', m:'25 minuten'},
+    {t:'14:30', ti:'Domaine Clotilde Davenne', m:'3 Rue de Chantemerle, Préhy · geboekt', p:'daven',
+     b:'Klein, ambachtelijk domein. Clotilde Davenne maakt naast Chablis ook Saint-Bris — de enige sauvignon-appellation van de Bourgogne — en rode Irancy, een welkome afwisseling na twee dagen chardonnay.'},
+    {t:'15:30', ti:'Domaine Jean-Marc Brocard', m:'Route de Chablis, Préhy · geboekt', p:'brocard',
+     b:'Groot biologisch en deels biodynamisch domein, zeshonderd meter hoger op de heuvel. Naast de kelder staat de twaalfde-eeuwse kerk Sainte-Claire alleen in de wijngaarden — het mooiste uitzicht over de Chablisien.'},
+    {t:'16:30', ti:'Terug via Pontigny', m:'1 Av. de l\u2019Abbaye · open tot 18:30', p:'pontigny',
+     b:'Noordwaarts langs de Serein, door Chablis, Maligny en Ligny-le-Châtel. Gesticht in 1114 en met 108 meter de grootste bewaard gebleven cisterciënzerkerk ter wereld: sober, wit en licht, met ongekleurd glas en kale kalkstenen pijlers. Pontigny stond in de twaalfde eeuw aan het hoofd van 44 dochterabdijen en bood onderdak aan drie verbannen Engelse aartsbisschoppen, onder wie Thomas Becket.'},
+    {t:'18:00', w:1, ti:'Retour hotel'},
+    {t:'19:30', ti:'Diner — La Table de la Resle', m:'In het hotel', p:'resle',
+     b:'Afsluiting op eigen terrein: geen auto nodig, en bij mooi weer aperitief in de tuin.'}
+  ]},
+  {k:'zo', dow:'zo', num:'23', mon:'aug', sub:'Vertrek', items:[
+    {t:'Ochtend', w:1, ti:'Na het ontbijt retour naar huis',
+     b:'Vanaf Montigny-la-Resle is het ongeveer 590 km naar Waalre, zo\u2019n zes uur rijden, en ongeveer 660 km naar Voorburg, zo\u2019n zes en een half uur — exclusief pauzes onderweg.'}
+  ]}
+];
+function row(n,tel){ return '<tr><td>'+n+'</td><td><a href="tel:'+tel.replace(/[^+0-9]/g,'')+'">'+tel+'</a></td></tr>'; }
+function renderProg(){
+  var h = '<div class="days">';
+  DAYS.forEach(function(d){ h += '<button class="day" data-d="'+d.k+'">'+d.dow+'<b>'+d.num+'</b>'+d.mon+'</button>'; });
+  h += '</div><div id="dayBody"></div><h2 class="sec">Praktisch</h2><table class="adr"><tbody>'+
+    row('Château de la Resle','+33 6 86 11 29 22')+row('Chablis Wine Not','+33 6 72 14 19 39')+
+    row('Long-Depaquit','+33 3 86 42 11 13')+row('William Fèvre','+33 3 86 18 14 37')+
+    row('Domaine Laroche','+33 3 86 42 89 00')+row('Alain Geoffroy','+33 3 86 42 43 76')+
+    row('Au Fil du Zinc','+33 3 86 33 96 39')+row("L'Aspérule",'+33 3 86 33 24 32')+
+    row('Clotilde Davenne','+33 3 86 41 46 05')+row('Jean-Marc Brocard','+33 3 86 41 49 00')+
+    row('Les Trois Bourgeons','+33 3 86 46 63 23')+row('Abbaye de Pontigny','+33 3 86 47 54 99')+
+    '</tbody></table><p class="foot">Programma Chablis · 20–23 augustus 2026 · wijzigingen voorbehouden</p>';
+  var host = document.getElementById('v-prog');
+  host.innerHTML = h;
+  host.querySelectorAll('.day').forEach(function(b){ b.addEventListener('click', function(){ showDay(b.dataset.d); }); });
+  var pick='do', t=new Date();
+  if(t.getFullYear()===2026 && t.getMonth()===7){ var dd=t.getDate();
+    if(dd===21) pick='vr'; else if(dd===22) pick='za'; else if(dd>=23) pick='zo'; }
+  showDay(pick);
+}
+function showDay(k){
+  document.querySelectorAll('.day').forEach(function(b){ b.classList.toggle('on', b.dataset.d===k); });
+  var d = DAYS.filter(function(x){ return x.k===k; })[0];
+  var h = '<p class="lede">'+d.sub+'</p>';
+  d.items.forEach(function(i){
+    h += '<div class="card"><div class="rowtop"><span class="time'+(i.w?' wide':'')+'">'+(i.t||'')+'</span>';
+    h += '<div style="flex:1"><p class="tt">'+i.ti+'</p>';
+    if(i.m) h += '<p class="meta">'+i.m+'</p>';
+    h += '</div></div>';
+    if(i.b) h += '<p class="body indent">'+i.b+'</p>';
+    if(i.p) h += '<div class="indent">'+acts(i.p)+'</div>';
+    h += '</div>';
+  });
+  document.getElementById('dayBody').innerHTML = h;
+}
+
+/* ---------------- eten ---------------- */
+var ETEN = [
+  {n:'Les Trois Bourgeons', w:'Chablis', d:'Donderdag 19:30', p:'bourg', b:'Michelin-vermelding. Oude kelder van Domaine Laroche; Japanse chef, Bourgondisch repertoire. Gesloten maandag en zondag.'},
+  {n:'Chablis Wine Not', w:'Chablis', d:'Vrijdag 12:30', p:'winenot', b:'Bib Gourmand. Wijnbistro met huisgemaakte tapas, gerijpte vleesrassen en een omvangrijke kaart tegen zachte prijzen. Gesloten maandag en dinsdag.'},
+  {n:'Au Fil du Zinc', w:'Chablis', d:'Vrijdag 19:45', p:'zinc', b:'Twaalfde-eeuwse watermolen over een zijarm van de Serein. Menu\u2019s van chef Mathieu Sagardoytho. Gesloten dinsdag en woensdag.'},
+  {n:"L'Aspérule", w:'Auxerre', d:'Zaterdag 12:00', p:'asper', b:'Frans-Japans, sober en precies. Lunchformules vanaf ongeveer €24 voor twee gangen. Laatste tafels om 13:30 — zeg bij het boeken dat we om 13:45 weg moeten.'},
+  {n:'La Table de la Resle', w:'Montigny-la-Resle', d:'Zaterdag 19:30', p:'resle', b:'In het hotel. Geen auto nodig; bij mooi weer aperitief in de tuin.'}
+];
+function cardList(arr){
+  var h='';
+  arr.forEach(function(e){
+    h += '<div class="card star"><div class="rowtop"><div style="flex:1"><p class="tt">'+e.n+'</p>'+
+         '<p class="meta">'+e.w+(e.d?' · '+e.d:'')+'</p></div></div><p class="body">'+e.b+'</p>'+acts(e.p)+'</div>';
+  });
+  return h;
+}
+
+/* ---------------- domeinen ---------------- */
+var DOM = [
+  {n:'Long-Depaquit', w:'Chablis · vrijdagmiddag', p:'ldp', b:'Achttiende-eeuws château met park midden in het dorp, onderdeel van Albert Bichot. Enig eigenaar van La Moutonne.'},
+  {n:'William Fèvre', w:'Chablis · vrijdagmiddag', p:'fevre', b:'Begonnen in 1959 met zeven hectare, vandaag de grootste grand cru-eigenaar van Chablis met ruim vijftien hectare.'},
+  {n:'Domaine Laroche', w:'Chablis · vrijdag 15:00', p:'laroche', b:'Rondleiding door L\u2019Obédiencerie: kelders uit de negende en twaalfde eeuw en een dertiende-eeuwse houten boompers, nog altijd in gebruik.'},
+  {n:'Alain Geoffroy', w:'Beine · vrijdag, eventueel', p:'geoff', b:'Kurkentrekkersmuseum in de oude kelders, daarna proeven. Eerlijke Chablis tegen zachte prijzen. Sluit om 18:00.'},
+  {n:'Clotilde Davenne', w:'Préhy · zaterdag 14:30', p:'daven', b:'Klein en ambachtelijk domein Les Temps Perdus, in 2005 opgericht. Vijf appellations: Chablis, Saint-Bris, Irancy, Côtes d\u2019Auxerre en crémant. Zes cuvées becommentarieerd. Sluit zaterdag om 17:00.'},
+  {n:'Jean-Marc Brocard', w:'Préhy · zaterdag 15:30', p:'brocard', b:'Groot biologisch domein naast de kerk Sainte-Claire, alleen in de wijngaarden. Sluit om 17:30.'}
+];
+
+/* ---------------- grands crus ---------------- */
+var CRUS = [
+  ['Bougros','±12,6 ha','Laagst en meest noordwestelijk. Het steilste deel heet Côte Bouguerots. Rond van stijl en vroeg toegankelijk.'],
+  ['Preuses','±11,4 ha','Hoog op de helling, veel actieve kalk. Fijn, floraal en elegant — de meest verfijnde van de zeven.'],
+  ['Vaudésir','±14,7 ha','Een natuurlijk amfitheater. Aromatisch en verleidelijk. La Moutonne ligt hier voor 95% in.'],
+  ['Grenouilles','±9,3 ha','De kleinste, het dichtst bij de rivier. La Chablisienne bezit het grootste deel, als Château Grenouilles.'],
+  ['Valmur','±11 ha','Centraal in de helling, tussen Vaudésir en Les Clos. Breed en vlezig; heeft tijd nodig.'],
+  ['Les Clos','±26 ha','De grootste en de maatstaf. Strak, mineraal, streng in de jeugd en het langst houdbaar van allemaal.'],
+  ['Blanchot','±12,7 ha','Zuidoostelijke uiteinde, meer op het oosten gericht. Fijn en parfumig, iets lichter van bouw.']
+];
+function renderCrus(){
+  var h='';
+  CRUS.forEach(function(c,i){
+    h += '<div class="cru"><button type="button" aria-expanded="false"><span class="n">'+(i+1)+'</span>'+
+         '<span class="nm">'+c[0]+'</span><span class="ha">'+c[1]+'</span></button><div class="d">'+c[2]+'</div></div>';
+  });
+  var host=document.getElementById('crus'); host.innerHTML=h;
+  host.querySelectorAll('.cru button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var o = b.parentNode.classList.toggle('open');
+      b.setAttribute('aria-expanded', o?'true':'false');
+    });
+  });
+}
+
+/* ---------------- menu ---------------- */
+var SECTIONS = [
+  ['prog','Programma','Donderdag tot en met zondag'],
+  ['eten','Restaurants','De vijf geboekte tafels'],
+  ['dom','Domaines','Zes bezoeken en 27 namen'],
+  ['cha','Chablis','Vrijdagochtend, het dorp'],
+  ['aux','Auxerre','Zaterdagochtend, stadswandeling'],
+  ['wandel','Wandelen','Vier korte stukken'],
+  ['wijn','Wijn van Chablis','Appellations en grands crus']
+];
+var sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim'),
+    bar=document.getElementById('bar'), menuBtn=document.getElementById('menuBtn');
+function buildSheet(){
+  var h='';
+  SECTIONS.forEach(function(s){
+    h += '<button type="button" data-v="'+s[0]+'"><span class="nm2">'+s[1]+'</span><span class="ds">'+s[2]+'</span></button>';
+  });
+  document.getElementById('sheetList').innerHTML = h;
+  document.getElementById('sheetList').addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    go(b.dataset.v); closeSheet();
+  });
+}
+function openSheet(){ sheet.classList.add('on'); scrim.classList.add('on'); bar.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); }
+function closeSheet(){ sheet.classList.remove('on'); scrim.classList.remove('on'); bar.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+menuBtn.addEventListener('click', function(){ sheet.classList.contains('on') ? closeSheet() : openSheet(); });
+scrim.addEventListener('click', closeSheet);
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheet(); });
+function go(v){
+  var s = SECTIONS.filter(function(x){ return x[0]===v; })[0]; if(!s) return;
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.toggle('on', x.id==='v-'+v); });
+  document.querySelectorAll('#sheetList button').forEach(function(x){ x.classList.toggle('on', x.dataset.v===v); });
+  document.getElementById('ttl').textContent = s[1];
+  document.getElementById('barLbl').textContent = s[1];
+  window.scrollTo(0,0);
+}
+
+/* ---------------- init ---------------- */
+renderProg();
+document.getElementById('etenList').innerHTML = cardList(ETEN);
+document.getElementById('domList').innerHTML = '<h2 class="sec">Op ons programma</h2>' + cardList(DOM);
+document.getElementById('auxPark').innerHTML = acts('parkaux');
+document.getElementById('chaOt').innerHTML = acts('otcha');
+document.getElementById('chaDom').innerHTML = cardList(DOM.slice(0,3));
+document.getElementById('wOt').innerHTML = acts('otcha');
+document.getElementById('wBeine').innerHTML = acts('geoff');
+document.getElementById('wPrehy').innerHTML = acts('brocard');
+renderCrus(); buildSheet(); go('prog');
+</script>
+</body>
+</html>
